@@ -1,0 +1,35 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: ${APP_DATABASE_URL:jdbc:mysql://localhost:3306/canteen}
+    username: ${APP_DATABASE_USERNAME:root}
+    password: ${APP_DATABASE_PASSWORD:password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    show-sql: false
+  mail:
+    host: ${APP_MAIL_HOST:localhost}
+    port: ${APP_MAIL_PORT:1025}
+    username: ${APP_MAIL_USERNAME:mail}
+    password: ${APP_MAIL_PASSWORD:mail}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+security:
+  jwt:
+    secret: ${APP_JWT_SECRET:change-me-change-me-change-me-32}
+    expiration: 86400000
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY:test}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:test}
+notifications:
+  sender-email: ${APP_NOTIFICATIONS_SENDER:no-reply@canteen.local}
